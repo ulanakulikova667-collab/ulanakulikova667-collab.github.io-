@@ -2,269 +2,473 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Мой магазин</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Nescafé | Кофе Shop 3D</title>
     <style>
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background-color: white;
-            color: black;
+            overflow: hidden;
+            font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
         }
-
-        body.dark {
-            background-color: black;
-            color: white;
-        }
-        body.dark header {
-            background-color: #333;
-        }
-        body.dark .card {
-            background-color: #444;
-            color: white;
-        }
-        header {
-            background-color: #f0f0f0;
-            padding: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .logo {
-            font-size: 24px;
-            font-weight: bold;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 20px;
-        }
-        .cart {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .cart-count {
-            background-color: red;
-            color: white;
-            padding: 2px 8px;
-            border-radius: 50%;
-        }
-
-        .cover {
-            background-color: lightblue;
-            text-align: center;
-            padding: 50px 20px;
-        }
-
-        .cover h1 {
-            font-size: 36px;
-        }
-
-        .btn {
-            background-color: orange;
-            color: white;
-            padding: 10px 30px;
-            display: inline-block;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-        .products {
-            padding: 20px;
-            text-align: center;
-        }
-
-        .card-grid {
+        
+        .shop-ui {
+            position: absolute;
+            bottom: 30px;
+            left: 0;
+            right: 0;
+            z-index: 10;
             display: flex;
             justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
+            pointer-events: none;
         }
-
+        
         .card {
-            border: 1px solid gray;
-            padding: 10px;
-            width: 250px;
-            background-color: white;
-        }
-
-        .card img {
-            width: 100%;
-            height: 200px;
-        }
-
-        .card button {
-            margin: 5px;
-            padding: 5px 15px;
-            cursor: pointer;
-        }
-
-        .form-section {
-            padding: 20px;
-            background-color: #f9f9f9;
-            margin: 20px;
-        }
-
-        .form-group {
-            margin-bottom: 15px;
-        }
-
-        .form-group input, .form-group textarea {
-            width: 100%;
-            padding: 8px;
-        }
-
-        footer {
-            background-color: #333;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(14px);
+            border-radius: 48px;
+            padding: 22px 36px;
             color: white;
             text-align: center;
-            padding: 20px;
+            pointer-events: auto;
+            border: 1px solid rgba(210, 150, 75, 0.8);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            max-width: 85vw;
+            transition: transform 0.2s;
         }
-        .counter-block {
-            text-align: center;
-            padding: 20px;
-            background-color: #e0e0e0;
-            margin: 20px;
-        }.counter-block button {
-            padding: 10px 20px;
-            margin: 0 10px;
-            font-size: 18px;
+        
+        .card:hover {
+            transform: translateY(-6px);
+        }
+        
+        h1 {
+            margin: 0 0 5px;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #f9e2b7, #d48c3c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .sub {
+            margin: 0 0 15px;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+        
+        .price {
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin: 12px 0;
+            color: #f0bc6e;
+            text-shadow: 0 0 5px rgba(0,0,0,0.3);
+        }
+        
+        button {
+            background: #b86b2c;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,200,120,0.8);
+            font-family: inherit;
+        }
+        
+        button:hover {
+            background: #9b551f;
+            transform: scale(1.02);
+        }
+        
+        .controls-note {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.55);
+            backdrop-filter: blur(6px);
+            padding: 6px 14px;
+            border-radius: 28px;
+            color: #eccc9e;
+            font-size: 12px;
+            font-family: monospace;
+            pointer-events: none;
+            z-index: 10;
+        }
+        
+        @media (max-width: 600px) {
+            .card { padding: 16px 24px; }
+            h1 { font-size: 1.6rem; }
+            .price { font-size: 1.8rem; }
+            button { padding: 10px 24px; font-size: 1rem; }
+        }
+        
+        .toast-msg {
+            position: absolute;
+            bottom: 130px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2f1c0c;
+            color: #ffddbb;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: bold;
+            pointer-events: none;
+            z-index: 20;
+            opacity: 0;
+            transition: opacity 0.3s;
+            white-space: nowrap;
+            font-size: 15px;
+            border-left: 5px solid #e09d42;
         }
     </style>
 </head>
 <body>
-    <header>
-        <div class="logo">Мой Магазин</div>
-        <nav>
-            <ul>
-                <li>Главная</li>
-                <li>Товары</li>
-                <li>Контакты</li>
-            </ul>
-        </nav>
-        <div style="display: flex; gap: 20px;">
-            <div class="cart">
-                🛒 <span class="cart-count" id="cartTotal">0</span>
-            </div>
-            <button id="themeButton">Темная тема</button>
+    <div class="shop-ui">
+        <div class="card">
+            <h1>NESCAFÉ ☕</h1>
+            <div class="sub">Закатный бленд | 100% Арабика</div>
+            <div class="price">₴ 389 / упаковка</div>
+            <button id="buyBtn">Купить сейчас</button>
         </div>
-    </header>
-    <section class="cover">
-        <h1>Добро пожаловать!</h1>
-        <p>Лучшие товары здесь</p>
-        <div class="btn">Подробнее</div>
-    </section>
-    <section class="products">
-        <h2>Наши товары</h2>
-        <div class="card-grid">
-          <div class="card">
-                <img src="https://ir.ozone.ru/s3/multimedia-1-r/6937442595.jpg" alt="товар">
-                <h3>Шампунь 1</h3>
-                <p>Описание товара</p>
-                <div>
-                    <span id="count1">0</span>
-                    <button onclick="addToCart(1)">+</button>
-                    <button onclick="removeFromCart(1)">-</button>
-                </div>
-            </div>
-            <div class="card">
-                <img src="https://ir.ozone.ru/s3/multimedia-1-j/6930802351.jpg" alt="товар">
-                <h3>Шампунь 2</h3>
-                <p>Описание товара</p>
-                <div>
-                    <span id="count2">0</span>
-                    <button onclick="addToCart(2)">+</button>
-                    <button onclick="removeFromCart(2)">-</button>
-                </div>
-            </div>
-            <div class="card">
-                <img src="https://avatars.mds.yandex.net/get-mpic/5254518/2a0000019522fbec4a667e9b4ae618ca95ae/orig" alt="товар">
-                <h3>Шампунь 3</h3>
-                <p>Описание товара</p>
-                <div>
-                    <span id="count3">0</span>
-                    <button onclick="addToCart(3)">+</button>
-                    <button onclick="removeFromCart(3)">-</button>
-                </div>
-            </div>
-        </div>
-    </section>
-    <section class="form-section">
-        <h2>Опрос</h2>
-        <form id="simpleForm">
-            <div class="form-group">
-                <label>1. Ваше имя:</label>
-                <input type="text" id="name" required>
-            </div>
-            <div class="form-group">
-                <label>2. Ваш email:</label>
-                <input type="email" id="email" required>
-            </div>
-            <div class="form-group">
-                <label>3. Ваш возраст:</label>
-                <input type="number" id="age">
-            </div>
-            <div class="form-group">
-                <label>4. Ваш город:</label>
-                <input type="text" id="city">
-            </div>
-            <div class="form-group">
-                <label>5. Комментарий:</label>
-                <textarea id="comment" rows="3"></textarea>
-            </div>
+    </div>
+    <div class="controls-note">
+        🖱️ Мышь: вращать | ПКМ: панорамировать | Скролл: приблизить
+    </div>
+    <div id="toast" class="toast-msg">✨ Кофе добавлен в корзину! ✨</div>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.128.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.128.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+        
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x1e0e07);
+        scene.fog = new THREE.FogExp2(0x1e0e07, 0.022);
+        
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(3.2, 2.1, 5.3);
+        camera.lookAt(0, 1.1, 0);
+        
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.shadowMap.enabled = true;
+        renderer.setPixelRatio(window.devicePixelRatio);
+        document.body.appendChild(renderer.domElement);
+        
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+        controls.zoomSpeed = 1.3;
+        controls.rotateSpeed = 1.1;
+        controls.panSpeed = 0.9;
+        controls.enableZoom = true;
+        controls.enablePan = true;
+        controls.target.set(0, 1.1, 0);
+        
+        const ambientLight = new THREE.AmbientLight(0x4a2a18, 0.55);
+        scene.add(ambientLight);
+        
+        const sunLight = new THREE.DirectionalLight(0xffb87c, 1.4);
+        sunLight.position.set(5, 8, 3);
+        sunLight.castShadow = true;
+        sunLight.receiveShadow = false;
+        sunLight.shadow.mapSize.width = 1024;
+        sunLight.shadow.mapSize.height = 1024;
+        scene.add(sunLight);
+        
+        const backLight = new THREE.PointLight(0xc56a2c, 0.7);
+        backLight.position.set(-2, 2.5, -3);
+        scene.add(backLight);
+        
+        const fillLight = new THREE.PointLight(0x9e5a2a, 0.5);
+        fillLight.position.set(1, 1, 2);
+        scene.add(fillLight);
+        
+        const rimLight = new THREE.PointLight(0xeb9e5a, 0.65);
+        rimLight.position.set(1.8, 2.2, -2.2);
+        scene.add(rimLight);
+        
+        const warmGlow = new THREE.PointLight(0xe0853a, 0.6);
+        warmGlow.position.set(0, 1.3, 0.7);
+        scene.add(warmGlow);
+        
+        const hemiLight = new THREE.HemisphereLight(0xab6d3b, 0x4a2816, 0.45);
+        scene.add(hemiLight);
+        
+        const groundPlane = new THREE.Mesh(
+            new THREE.PlaneGeometry(6, 6),
+            new THREE.ShadowMaterial({ opacity: 0.5, color: 0x1a0c05, transparent: true, side: THREE.DoubleSide })
+        );
+        groundPlane.rotation.x = -Math.PI / 2;
+        groundPlane.position.y = -0.55;
+        groundPlane.receiveShadow = true;
+        scene.add(groundPlane);
+        
+        const decorBeanGeo = new THREE.SphereGeometry(0.05, 10, 10);
+        const decorMatDark = new THREE.MeshStandardMaterial({ color: 0x4a2a14, roughness: 0.4 });
+        const decorMatLight = new THREE.MeshStandardMaterial({ color: 0x7a4a24, roughness: 0.35 });
+        for (let i = 0; i < 120; i++) {
+            const beanDec = new THREE.Mesh(decorBeanGeo, i % 3 === 0 ? decorMatLight : decorMatDark);
+            const angleRand = Math.random() * Math.PI * 2;
+            const rad = 1.5 + Math.random() * 2;
+            const xOff = Math.cos(angleRand) * rad;
+            const zOff = Math.sin(angleRand) * rad;
+            beanDec.position.set(xOff, -0.52, zOff);
+            beanDec.scale.set(1, 0.7 + Math.random()*0.5, 0.8);
+            beanDec.castShadow = true;
+            scene.add(beanDec);
+        }
+        
+        const dustCount = 600;
+        const dustGeo = new THREE.BufferGeometry();
+        const dustPositions = new Float32Array(dustCount * 3);
+        for (let i = 0; i < dustCount; i++) {
+            dustPositions[i*3] = (Math.random() - 0.5) * 7;
+            dustPositions[i*3+1] = Math.random() * 3.2;
+            dustPositions[i*3+2] = (Math.random() - 0.5) * 6 - 1;
+        }
+        dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
+        const dustMat = new THREE.PointsMaterial({ color: 0xb87a42, size: 0.02, transparent: true, opacity: 0.3 });
+        const dustSystem = new THREE.Points(dustGeo, dustMat);
+        scene.add(dustSystem);
+        
+        const bigParticleCount = 300;
+        const bigParticleGeo = new THREE.BufferGeometry();
+        const bigPositions = new Float32Array(bigParticleCount * 3);
+        for (let i = 0; i < bigParticleCount; i++) {
+            bigPositions[i*3] = (Math.random() - 0.5) * 8;
+            bigPositions[i*3+1] = Math.random() * 3.5;
+            bigPositions[i*3+2] = (Math.random() - 0.5) * 7;
+        }
+        bigParticleGeo.setAttribute('position', new THREE.BufferAttribute(bigPositions, 3));
+        const bigParticleMat = new THREE.PointsMaterial({ color: 0xd48a44, size: 0.025, transparent: true, opacity: 0.28 });
+        const bigParticles = new THREE.Points(bigParticleGeo, bigParticleMat);
+        scene.add(bigParticles);
+        
+        const modelUrl = 'https://raw.githubusercontent.com/ulanakulikova667-collab/3-jfdjfdjkdkd/main/untitled%20(1).glb';
+        let coffeeCup = null;
+        const loader = new GLTFLoader();
+        
+        loader.load(modelUrl, 
+            (gltf) => {
+                coffeeCup = gltf.scene;
+                coffeeCup.traverse((child) => {
+                    if (child.isMesh) {
+                        child.castShadow = true;
+                        child.receiveShadow = true;
+                        if (child.material) {
+                            child.material.roughness = 0.3;
+                            child.material.metalness = 0.1;
+                        }
+                    }
+                });
+                coffeeCup.scale.set(1.2, 1.2, 1.2);
+                coffeeCup.position.set(0, -0.25, 0);
+                scene.add(coffeeCup);
+                initCoffeeBeansSystem();
+            },
+            (xhr) => {},
+            (error) => {
+                console.warn("Загрузка модели, создаю стилизованную чашку", error);
+                const fallbackGroup = new THREE.Group();
+                const cupGeo = new THREE.CylinderGeometry(0.9, 0.7, 1.15, 48);
+                const cupMat = new THREE.MeshStandardMaterial({ color: 0xc18246, roughness: 0.22, metalness: 0.4 });
+                const cupMesh = new THREE.Mesh(cupGeo, cupMat);
+                cupMesh.castShadow = true;
+                cupMesh.position.y = 0.2;
+                fallbackGroup.add(cupMesh);
+                
+                const handleGeo = new THREE.TorusGeometry(0.27, 0.09, 16, 40, Math.PI * 0.7);
+                const handleMat = new THREE.MeshStandardMaterial({ color: 0xb87434, metalness: 0.3 });
+                const handle = new THREE.Mesh(handleGeo, handleMat);
+                handle.rotation.z = -0.4;
+                handle.rotation.x = 0.2;
+                handle.position.set(0.92, 0.6, 0.38);
+                handle.castShadow = true;
+                fallbackGroup.add(handle);
+                
+                fallbackGroup.position.y = -0.15;
+                scene.add(fallbackGroup);
+                coffeeCup = fallbackGroup;
+                initCoffeeBeansSystem();
+            }
+        );
+        
+        let beanParticles = [];
+        const beanGeometry = new THREE.SphereGeometry(0.078, 12, 12);
+        const beanMaterialDark = new THREE.MeshStandardMaterial({ color: 0x4a2a12, roughness: 0.38 });
+        const beanMaterialLight = new THREE.MeshStandardMaterial({ color: 0x764a22, roughness: 0.32 });
+        
+        let beanInterval;
+        
+        function initCoffeeBeansSystem() {
+            for (let i = 0; i < 25; i++) {
+                const bean = new THREE.Mesh(beanGeometry, i % 2 === 0 ? beanMaterialDark : beanMaterialLight);
+                const angle = Math.random() * Math.PI * 2;
+                const rad = 0.55 * Math.random();
+                const xOff = Math.cos(angle) * rad;
+                const zOff = Math.sin(angle) * rad;
+                bean.position.set(xOff, -0.08 + Math.random() * 0.22, zOff);
+                bean.castShadow = true;
+                bean.userData = { isStatic: true };
+                bean.scale.set(1, 0.7 + Math.random()*0.4, 0.9);
+                scene.add(bean);
+                beanParticles.push(bean);
+            }
             
-            <button type="submit">Отправить</button>
-        </form>
-    </section>
-    <footer>
-        <p>Мой Магазин 2025</p>
-    </footer><script>
-        let cart1 = 0, cart2 = 0, cart3 = 0;
-        function addToCart(product) {
-            if (product == 1) {
-                cart1++;
-                document.getElementById('count1').innerText = cart1;
-            } else if (product == 2) {
-                cart2++;
-                document.getElementById('count2').innerText = cart2;
-            } else if (product == 3) {
-                cart3++;
-                document.getElementById('count3').innerText = cart3;
-            }
-            updateTotal();
-        }
-        function removeFromCart(product) {
-            if (product == 1 && cart1 > 0) {
-                cart1--;
-                document.getElementById('count1').innerText = cart1;
-            } else if (product == 2 && cart2 > 0) {
-                cart2--;
-                document.getElementById('count2').innerText = cart2;
-            } else if (product == 3 && cart3 > 0) {
-                cart3--;
-              document.getElementById('count3').innerText = cart3;
-            }
-            updateTotal();
-        }    
-        function updateTotal() {
-            let total = cart1 + cart2 + cart3;
-            document.getElementById('cartTotal').innerText = total;
+            beanInterval = setInterval(() => {
+                if (!coffeeCup) return;
+                const dropCount = Math.floor(Math.random() * 4) + 3;
+                for (let i = 0; i < dropCount; i++) {
+                    createFallingBean();
+                }
+            }, 900);
         }
         
-        let themeButton = document.getElementById('themeButton');
-        themeButton.onclick = function() {
-            document.body.classList.toggle('dark');
-            if(document.body.classList.contains('dark')) {
-                themeButton.innerText = 'Светлая тема';} 
-          else {
-                themeButton.innerText = 'Темная тема';}
+        function createFallingBean() {
+            if (!coffeeCup) return;
+            const angle = Math.random() * Math.PI * 2;
+            const radius = 0.6 + Math.random() * 0.65;
+            const xPos = Math.cos(angle) * radius;
+            const zPos = Math.sin(angle) * radius;
+            const startY = 2.4 + Math.random() * 1;
+            
+            const beanMat = Math.random() > 0.6 ? beanMaterialDark : beanMaterialLight;
+            const bean = new THREE.Mesh(beanGeometry, beanMat);
+            bean.position.set(xPos, startY, zPos);
+            bean.castShadow = true;
+            const scaleRand = 0.85 + Math.random() * 0.55;
+            bean.scale.set(scaleRand, scaleRand * 0.7, scaleRand);
+            bean.userData = {
+                velocityY: -0.02,
+                velocityX: (Math.random() - 0.5) * 0.01,
+                velocityZ: (Math.random() - 0.5) * 0.01,
+                rotSpeed: 0.025 + Math.random() * 0.04
+            };
+            scene.add(bean);
+            beanParticles.push(bean);
+        }
         
+        function updateBeans() {
+            for (let i = beanParticles.length-1; i >= 0; i--) {
+                const bean = beanParticles[i];
+                if (bean.userData.isStatic) continue;
+                
+                bean.position.y += bean.userData.velocityY;
+                bean.position.x += bean.userData.velocityX;
+                bean.position.z += bean.userData.velocityZ;
+                bean.rotateX(bean.userData.rotSpeed);
+                bean.rotateZ(bean.userData.rotSpeed * 0.9);
+                
+                const cupTopY = 0.55;
+                const cupRadius = 0.88;
+                if (bean.position.y <= cupTopY && Math.abs(bean.position.x) < cupRadius && Math.abs(bean.position.z) < cupRadius) {
+                    bean.userData.isStatic = true;
+                    const finalX = Math.min(Math.max(bean.position.x, -0.75), 0.75);
+                    const finalZ = Math.min(Math.max(bean.position.z, -0.75), 0.75);
+                    bean.position.set(finalX, cupTopY - 0.1 + Math.random() * 0.12, finalZ);
+                    bean.userData.velocityY = 0;
+                    continue;
+                }
+                
+                if (bean.position.y < -0.85 || Math.abs(bean.position.x) > 2.6 || Math.abs(bean.position.z) > 2.6) {
+                    scene.remove(bean);
+                    beanParticles.splice(i,1);
+                }
+            }
+            if (beanParticles.length > 220) {
+                const toRemove = beanParticles.splice(180, beanParticles.length - 180);
+                toRemove.forEach(b => scene.remove(b));
+            }
         }
-       document.getElementById('simpleForm').onsubmit = function(e) {
-            e.preventDefault();
-            alert('Спасибо за ответы!');
+        
+        const floatingBeans = [];
+        for (let i = 0; i < 18; i++) {
+            const beanFloat = new THREE.Mesh(beanGeometry, i % 2 === 0 ? beanMaterialLight : beanMaterialDark);
+            const radAngle = (i / 18) * Math.PI * 2;
+            const radiusOrbit = 1.5;
+            beanFloat.position.x = Math.cos(radAngle) * radiusOrbit;
+            beanFloat.position.z = Math.sin(radAngle) * radiusOrbit;
+            beanFloat.position.y = 0.7 + Math.sin(radAngle * 2) * 0.2;
+            beanFloat.castShadow = true;
+            beanFloat.scale.set(0.85, 0.65, 0.8);
+            scene.add(beanFloat);
+            floatingBeans.push({ mesh: beanFloat, angle: radAngle, speed: 0.004 + Math.random() * 0.003, radius: radiusOrbit });
         }
+        
+        const buyButton = document.getElementById('buyBtn');
+        const toastEl = document.getElementById('toast');
+        
+        function showToastMessage(msg) {
+            toastEl.textContent = msg || '☕ Спасибо! Ваш кофе Nescafé скоро прибудет!';
+            toastEl.style.opacity = '1';
+            setTimeout(() => {
+                toastEl.style.opacity = '0';
+            }, 2100);
+        }
+        
+        buyButton.addEventListener('click', () => {
+            showToastMessage('🎉 Заказ оформлен! Наслаждайтесь ароматом Nescafé 🎉');
+            const flashLight = new THREE.PointLight(0xffaa66, 1.2);
+            flashLight.position.set(0, 1.2, 0.8);
+            scene.add(flashLight);
+            setTimeout(() => scene.remove(flashLight), 350);
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => createFallingBean(), i * 70);
+            }
+        });
+        
+        let time = 0;
+        
+        function animateScene() {
+            requestAnimationFrame(animateScene);
+            time += 0.012;
+            
+            sunLight.intensity = 1.3 + Math.sin(time * 0.5) * 0.1;
+            warmGlow.intensity = 0.55 + Math.sin(time * 2.1) * 0.12;
+            rimLight.intensity = 0.65 + Math.sin(time * 1.7) * 0.1;
+            
+            dustSystem.rotation.y += 0.0012;
+            dustSystem.rotation.x = Math.sin(time * 0.2) * 0.02;
+            bigParticles.rotation.y -= 0.0007;
+            bigParticles.rotation.z += 0.0004;
+            
+            floatingBeans.forEach(item => {
+                item.angle += item.speed;
+                const newX = Math.cos(item.angle) * item.radius;
+                const newZ = Math.sin(item.angle) * item.radius;
+                item.mesh.position.x = newX;
+                item.mesh.position.z = newZ;
+                item.mesh.position.y = 0.72 + Math.sin(item.angle * 1.5) * 0.16;
+                item.mesh.rotateY(0.018);
+                item.mesh.rotateX(0.012);
+            });
+            
+            updateBeans();
+            controls.update();
+            renderer.render(scene, camera);
+        }
+        
+        animateScene();
+        
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
     </script>
 </body>
 </html>
